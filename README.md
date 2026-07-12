@@ -59,3 +59,24 @@ lumi-ai/
 ├── models/
 ├── services/
 └── ui/
+
+⚙️ Installation
+Clone the repository
+git clone https://github.com/smiley-13/Lumi_ai.git
+cd Lumi_ai
+Create a virtual environment
+python -m venv .venv
+Activate it
+
+Windows
+
+.venv\Scripts\activate
+
+Linux/macOS
+
+source .venv/bin/activate
+Install dependencies
+pip install -r requirements.txt
+Create a .env file from .env.example and add your Gemini API key.
+Run the application
+streamlit run app.py
