@@ -96,6 +96,8 @@ class StateManager:
         Args:
             quiz_session (QuizSession): The newly generated quiz session model.
         """
+        import time
+        quiz_session.start_time = time.time()
         st.session_state.quiz_session = quiz_session
         st.session_state.learning_mode = AppMode.QUIZ
 

@@ -32,3 +32,5 @@ class QuizSession(BaseModel):
     current_question_index: int = 0
     score: int = 0
     completed: bool = False
+    start_time: float = 0.0
+    end_time: float = 0.0

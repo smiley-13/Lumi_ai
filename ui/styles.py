@@ -23,8 +23,6 @@ def inject_custom_css():
         }
 
         /* Hide Default Streamlit Elements */
-        #MainMenu {visibility: hidden;}
-        [data-testid="stToolbar"] {visibility: hidden;}
         footer {visibility: hidden;}
         .stAppDeployButton {display: none;}
         

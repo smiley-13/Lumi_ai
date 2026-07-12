@@ -11,42 +11,51 @@ def render_welcome_screen(mode: AppMode) -> str | None:
     """Renders the initial landing experience and returns a clicked topic if any."""
     mode_val = mode.value if hasattr(mode, 'value') else mode
     
-    st.markdown("<h1 style='text-align: center; font-size: 3.5rem; margin-bottom: 0;'>✨ Lumi</h1>", unsafe_allow_html=True)
-    st.markdown("<h3 style='text-align: center; color: #a0aec0; font-weight: 400; margin-top: 0;'>Your Intelligent Learning Companion</h3>", unsafe_allow_html=True)
+    # 1. Hero Section
+    st.markdown("<h1 style='text-align: center; font-size: 3.5rem; margin-bottom: 0;'>✨ Lumi – Your AI Learning Companion</h1>", unsafe_allow_html=True)
+    st.markdown("<h3 style='text-align: center; color: #a0aec0; font-weight: 400; margin-top: 0.5rem; margin-bottom: 2rem;'>Learn smarter with personalized explanations, real-life examples, quizzes, and AI-powered guidance.</h3>", unsafe_allow_html=True)
     
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown("<h2 style='text-align: center; font-weight: 500; margin-bottom: 0;'>Welcome back!</h2>", unsafe_allow_html=True)
-    st.markdown("<h3 style='text-align: center; color: #a0aec0; font-weight: 400; margin-top: 0;'>What would you like to learn today?</h3>", unsafe_allow_html=True)
-    st.markdown(f"<p style='text-align: center; font-size: 1.1rem; color: #e2e8f0; margin-top: 1rem;'>Choose one of the learning modes below or type a topic to start.</p>", unsafe_allow_html=True)
+    # 2. AI Assistant Card (Meet Lumi)
+    st.markdown("""
+    <div class='glass-card' style='padding: 2rem; margin-bottom: 2rem;'>
+        <h3 style='margin-top: 0; display: flex; align-items: center;'><span style='font-size: 2rem; margin-right: 0.5rem;'>🤖</span> Meet Lumi</h3>
+        <p style='color: #e2e8f0; font-size: 1.1rem;'>Lumi is your personal AI Learning Companion designed to help you:</p>
+        <ul style='color: #a0aec0; font-size: 1.05rem; line-height: 1.6; margin-bottom: 0;'>
+            <li>Understand difficult concepts step by step.</li>
+            <li>Learn using real-world examples.</li>
+            <li>Test your knowledge with AI-generated quizzes.</li>
+            <li>Ask questions naturally and receive intelligent explanations.</li>
+            <li>Study at your own pace.</li>
+        </ul>
+    </div>
+    """, unsafe_allow_html=True)
     
-    st.markdown("<br>", unsafe_allow_html=True)
-    
-    # 2. Four Feature Cards
+    # 3. Existing Feature Cards (Enhanced sizing)
     col1, col2 = st.columns(2)
     with col1:
         st.markdown("""
-        <div class='glass-card' style='height: 140px; padding: 1rem;'>
-            <h4 style='margin-top: 0;'>📘 Learn</h4>
-            <p style='color: #a0aec0; margin-bottom: 0;'>Understand new topics step by step.</p>
+        <div class='glass-card' style='min-height: 160px; padding: 1.5rem;'>
+            <h4 style='margin-top: 0; font-size: 1.3rem;'>📘 Learn</h4>
+            <p style='color: #a0aec0; margin-bottom: 0; font-size: 1.05rem;'>Understand new topics step by step.</p>
         </div>
         """, unsafe_allow_html=True)
         st.markdown("""
-        <div class='glass-card' style='height: 140px; padding: 1rem;'>
-            <h4 style='margin-top: 0;'>🧠 Challenge Me</h4>
-            <p style='color: #a0aec0; margin-bottom: 0;'>Test your understanding with quizzes.</p>
+        <div class='glass-card' style='min-height: 160px; padding: 1.5rem;'>
+            <h4 style='margin-top: 0; font-size: 1.3rem;'>🧠 Challenge Me</h4>
+            <p style='color: #a0aec0; margin-bottom: 0; font-size: 1.05rem;'>Test your understanding with quizzes.</p>
         </div>
         """, unsafe_allow_html=True)
     with col2:
         st.markdown("""
-        <div class='glass-card' style='height: 140px; padding: 1rem;'>
-            <h4 style='margin-top: 0;'>🌍 Real-Life Examples</h4>
-            <p style='color: #a0aec0; margin-bottom: 0;'>See concepts through everyday examples.</p>
+        <div class='glass-card' style='min-height: 160px; padding: 1.5rem;'>
+            <h4 style='margin-top: 0; font-size: 1.3rem;'>🌍 Real-Life Examples</h4>
+            <p style='color: #a0aec0; margin-bottom: 0; font-size: 1.05rem;'>See concepts through everyday examples.</p>
         </div>
         """, unsafe_allow_html=True)
         st.markdown("""
-        <div class='glass-card' style='height: 140px; padding: 1rem;'>
-            <h4 style='margin-top: 0;'>💬 Ask Lumi</h4>
-            <p style='color: #a0aec0; margin-bottom: 0;'>Ask any question and get clear explanations.</p>
+        <div class='glass-card' style='min-height: 160px; padding: 1.5rem;'>
+            <h4 style='margin-top: 0; font-size: 1.3rem;'>💬 Ask Lumi</h4>
+            <p style='color: #a0aec0; margin-bottom: 0; font-size: 1.05rem;'>Ask any question and get clear explanations.</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -54,7 +63,7 @@ def render_welcome_screen(mode: AppMode) -> str | None:
     
     clicked_topic = None
     
-    # 3. Trending Today
+    # 4. Trending Today
     st.markdown("### 🔥 Trending Today")
     tr_col1, tr_col2, tr_col3 = st.columns(3)
     trending = ["Generative AI", "Deep Learning", "Python", "DBMS", "Cloud Computing", "Data Structures"]
@@ -68,7 +77,7 @@ def render_welcome_screen(mode: AppMode) -> str | None:
     
     st.markdown("<br>", unsafe_allow_html=True)
     
-    # 4. Popular Topics
+    # 5. Popular Topics
     st.markdown("### 🌟 Popular Topics")
     t_col1, t_col2, t_col3 = st.columns(3)
     topics = ["Machine Learning", "Python", "Data Structures", "DBMS", "Operating Systems", "Artificial Intelligence"]
@@ -174,28 +183,39 @@ def render_interactive_quiz(quiz: QuizSession):
             
         st.success("🎉 Quiz completed!")
         
-        st.markdown(f"""
-        <div class='glass-card' style='text-align: center; margin-top: 1rem;'>
-            <h2 style='margin-top: 0;'>Results for {quiz.topic}</h2>
-            <h3 style='color: #4facfe; margin: 1rem 0; font-size: 3rem;'>{percentage}%</h3>
-            <p style='font-size: 1.1rem; color: #e2e8f0;'>
-                <strong>Correct Answers:</strong> {correct} / {total} <br>
-                <strong>Time Completed:</strong> {datetime.now().strftime("%I:%M %p")}
-            </p>
-            <h3 style='margin-bottom: 1rem;'>{msg}</h3>
+        # Calculate time taken
+        if hasattr(quiz, 'start_time') and hasattr(quiz, 'end_time') and quiz.start_time > 0 and quiz.end_time > 0:
+            elapsed = int(quiz.end_time - quiz.start_time)
+            if elapsed >= 60:
+                mins = elapsed // 60
+                secs = elapsed % 60
+                time_str = f"{mins} min {secs} sec"
+            else:
+                time_str = f"{elapsed} sec"
+        else:
+            time_str = "Unknown"
             
-            <div style='display: flex; justify-content: space-around; text-align: left; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px;'>
-                <div>
-                    <strong>💪 Strengths:</strong><br>
-                    <span style='color: #a0aec0;'>{strengths}</span>
-                </div>
-                <div>
-                    <strong>🎯 Areas to Improve:</strong><br>
-                    <span style='color: #a0aec0;'>{areas}</span>
-                </div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(f"""
+<div class='glass-card' style='text-align: center; margin-top: 1rem;'>
+    <h2 style='margin-top: 0;'>Results for {quiz.topic}</h2>
+    <h3 style='color: #4facfe; margin: 1rem 0; font-size: 3rem;'>{percentage}%</h3>
+    <p style='font-size: 1.1rem; color: #e2e8f0;'>
+        <strong>Correct Answers:</strong> {correct} / {total} <br>
+        <strong>Time Taken:</strong> {time_str}
+    </p>
+    <h3 style='margin-bottom: 1rem;'>{msg}</h3>
+</div>
+""", unsafe_allow_html=True)
+
+        # Format AI text to ensure literal escaped newlines are converted to actual newlines
+        formatted_strengths = strengths.replace('\\n', '\n').strip()
+        formatted_areas = areas.replace('\\n', '\n').strip()
+        
+        col_s, col_a = st.columns(2)
+        with col_s:
+            st.success(f"**💪 Strengths**\n\n{formatted_strengths}")
+        with col_a:
+            st.info(f"**🎯 Areas to Improve**\n\n{formatted_areas}")
         
         st.markdown("#### 🚀 Suggested Next Steps")
         
@@ -270,6 +290,7 @@ def render_interactive_quiz(quiz: QuizSession):
             quiz.current_question_index += 1
             if quiz.current_question_index >= len(quiz.questions):
                 quiz.completed = True
+                quiz.end_time = time.time()
             st.rerun()
 
 def render_loading_message():
